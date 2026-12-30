@@ -84,7 +84,7 @@ def login():
     user = User.query.filter_by(email=d.get("email")).first()
     if not user or not check_password_hash(user.password_hash, d.get("password", "")):
         return {"error": "Wrong email or password"}, 401
-    return {"token": signer.dumps(user.id), "name": user.name}
+        return {"token": signer.dumps(user.id), "name": user.name, "id": user.id}
 
 # ---------- Books ----------
 @app.post("/api/books")
