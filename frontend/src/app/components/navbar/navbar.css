@@ -1,0 +1,14 @@
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: #4a2c2a; /* leather brown */
+  color: #fdf6e3;      /* paper cream */
+}
+.logo { font-size: 1.4rem; font-weight: bold; }
+.links { display: flex; gap: 1.5rem; }
+.links a { cursor: pointer; }
+.links a:hover { color: #e0a84e; } /* gold */
