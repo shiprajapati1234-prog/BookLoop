@@ -1,0 +1,19 @@
+<section class="hero">
+  <h1>Give every book a second story</h1>
+  <p>Buy, sell, exchange or donate second-hand books.</p>
+  <a routerLink="/search" class="button">Find books</a>
+</section>
+
+<section class="books">
+  <h2>Latest books</h2>
+  <p>{{ message() }}</p>
+  <div class="grid">
+    @for (book of books(); track book.id) {
+      <a class="card" [routerLink]="['/books', book.id]">
+        <h3>{{ book.title }}</h3>
+        <p>by {{ book.author }}</p>
+        <span>{{ book.type }}</span>
+      </a>
+    }
+  </div>
+</section>
