@@ -28,6 +28,7 @@ class Book(db.Model):
     type = db.Column(db.String(20))  # sell, exchange, donate
     price = db.Column(db.Integer, default=0)
     status = db.Column(db.String(20), default="available")
+    photo = db.Column(db.Text)
 
 class BookRequest(db.Model):
     __tablename__ = "requests"
@@ -57,7 +58,7 @@ def current_user_id():
 
 def book_data(b):
     return {"id": b.id, "owner_id": b.owner_id, "title": b.title, "author": b.author,
-            "type": b.type, "price": b.price, "status": b.status}
+            "type": b.type, "price": b.price, "status": b.status, "photo": b.photo}
 
 def receiver_id(book_id):
     r = (BookRequest.query.filter_by(book_id=book_id, status="accepted")
@@ -95,8 +96,11 @@ def add_book():
     d = request.get_json()
     if not d.get("title") or d.get("type") not in ("sell", "exchange", "donate"):
         return {"error": "Title and a valid type are required"}, 400
+    photo = d.get("photo") or ""
+    if photo and (not photo.startswith("data:image/") or len(photo) > 1_000_000):
+        return {"error": "Use an image smaller than 700 KB"}, 400
     book = Book(owner_id=user_id, title=d["title"], author=d.get("author"),
-                type=d["type"], price=d.get("price", 0))
+                type=d["type"], price=d.get("price", 0), photo=photo)
     db.session.add(book)
     db.session.commit()
     return book_data(book), 201
@@ -104,7 +108,7 @@ def add_book():
 @app.get("/api/books")
 def list_books():
     q = request.args.get("q", "")
-        books = (Book.query.filter(Book.title.ilike(f"%{q}%"), Book.status == "available")
+    books = (Book.query.filter(Book.title.ilike(f"%{q}%"), Book.status == "available")
              .order_by(Book.id.desc()).all())
     return [book_data(b) for b in books]
 
