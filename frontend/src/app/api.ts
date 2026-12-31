@@ -16,4 +16,11 @@ export class Api {
   books(q = '') {
     return this.http.get<any[]>('/api/books', { params: { q } });
   }
+  private auth() {
+    return { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } };
+  }
+
+  addBook(data: object) {
+    return this.http.post('/api/books', data, this.auth());
+  }
 }
