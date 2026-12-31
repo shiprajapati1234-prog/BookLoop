@@ -1,1 +1,29 @@
-<p>add-book works!</p>
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Add a book</h2>
+
+  <input formControlName="title" placeholder="Book title">
+  @if (form.controls.title.touched && form.controls.title.invalid) {
+    <small>Title is required</small>
+  }
+
+  <input formControlName="author" placeholder="Author">
+  @if (form.controls.author.touched && form.controls.author.invalid) {
+    <small>Author is required</small>
+  }
+
+  <select formControlName="type">
+    <option value="sell">Sell</option>
+    <option value="exchange">Exchange</option>
+    <option value="donate">Donate</option>
+  </select>
+
+  @if (form.controls.type.value === 'sell') {
+    <input formControlName="price" type="number" min="0" placeholder="Price">
+    @if (form.controls.price.invalid) {
+      <small>Enter a price of 0 or more</small>
+    }
+  }
+
+  <button type="submit">Add book</button>
+  <p>{{ message() }}</p>
+</form>
