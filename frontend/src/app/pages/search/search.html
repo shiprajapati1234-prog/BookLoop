@@ -19,6 +19,9 @@
       <a class="card" [routerLink]="['/books', book.id]">
         <h3>{{ book.title }}</h3>
         <p>by {{ book.author }}</p>
+        @if (book.type === 'sell') {
+          <p><strong>₹{{ book.price }}</strong></p>
+        }
         <span>{{ book.type }}</span>
       </a>
     }
