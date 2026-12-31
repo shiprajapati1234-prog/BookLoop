@@ -10,5 +10,5 @@
 }
 .logo { font-size: 1.4rem; font-weight: bold; }
 .links { display: flex; gap: 1.5rem; }
-.links a { cursor: pointer; }
+.links a { cursor: pointer; color: inherit; text-decoration: none; }
 .links a:hover { color: #e0a84e; } /* gold */
