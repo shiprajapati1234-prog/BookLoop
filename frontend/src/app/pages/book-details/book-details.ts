@@ -34,7 +34,7 @@ export class BookDetails {
   requestBook() {
     this.api.requestBook(this.id).subscribe({
       next: () => this.message.set('Request sent!'),
-      error: () => this.message.set('Could not send the request. Are you logged in?'),
+           error: (e) => this.message.set(e.error?.error || 'Could not send the request.'),
     });
   }
 
@@ -46,7 +46,7 @@ export class BookDetails {
         box.value = '';
         this.loadNotes();
       },
-      error: () => this.message.set('Could not add the note. Are you logged in?'),
+               error: (e) => this.message.set(e.error?.error || 'Could not add the note.'),
     });
   }
 }
