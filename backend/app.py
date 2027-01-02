@@ -18,6 +18,7 @@ class User(db.Model):
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
     city = db.Column(db.String(100))
+    photo = db.Column(db.Text)
 
 class Book(db.Model):
     __tablename__ = "books"
@@ -29,6 +30,7 @@ class Book(db.Model):
     price = db.Column(db.Integer, default=0)
     status = db.Column(db.String(20), default="available")
     photo = db.Column(db.Text)
+    condition = db.Column(db.String(20))
 
 class BookRequest(db.Model):
     __tablename__ = "requests"
@@ -47,6 +49,11 @@ class Journey(db.Model):
 
 with app.app_context():
     db.create_all()
+    # create_all() does not add new columns to old tables, so add them here
+    for table, column, kind in (("users", "photo", "TEXT"), ("books", "photo", "TEXT"),
+                                ("books", "condition", "VARCHAR(20)")):
+        db.session.execute(db.text(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {kind}"))
+    db.session.commit()
 
 # ---------- Helpers ----------
 def current_user_id():
@@ -58,7 +65,27 @@ def current_user_id():
 
 def book_data(b):
     return {"id": b.id, "owner_id": b.owner_id, "title": b.title, "author": b.author,
-            "type": b.type, "price": b.price, "status": b.status, "photo": b.photo}
+            "type": b.type, "price": b.price, "status": b.status, "photo": b.photo,
+            "condition": b.condition}
+
+def bad_photo(photo):
+    return bool(photo) and (not photo.startswith("data:image/") or len(photo) > 1_000_000)
+
+def book_fields(d):
+    """Checks the book form. Returns (fields, error message)."""
+    title = (d.get("title") or "").strip()
+    if not title or d.get("type") not in ("sell", "exchange", "donate"):
+        return None, "Title and a valid type are required"
+    if d.get("condition") not in ("New", "Like new", "Good", "Fair"):
+        return None, "Choose the book's condition"
+    if not d.get("photo") or bad_photo(d["photo"]):
+        return None, "Add a cover photo smaller than 700 KB"
+    price = d.get("price") or 0
+    if not isinstance(price, int) or price < 0 or (d["type"] == "sell" and price == 0):
+        return None, "Enter a price in whole rupees"
+    return {"title": title, "author": d.get("author"), "type": d["type"],
+            "price": price if d["type"] == "sell" else 0,
+            "condition": d["condition"], "photo": d["photo"]}, None
 
 def receiver_id(book_id):
     r = (BookRequest.query.filter_by(book_id=book_id, status="accepted")
@@ -93,14 +120,10 @@ def add_book():
     user_id = current_user_id()
     if not user_id:
         return {"error": "Please log in"}, 401
-    d = request.get_json()
-    if not d.get("title") or d.get("type") not in ("sell", "exchange", "donate"):
-        return {"error": "Title and a valid type are required"}, 400
-    photo = d.get("photo") or ""
-    if photo and (not photo.startswith("data:image/") or len(photo) > 1_000_000):
-        return {"error": "Use an image smaller than 700 KB"}, 400
-    book = Book(owner_id=user_id, title=d["title"], author=d.get("author"),
-                type=d["type"], price=d.get("price", 0), photo=photo)
+    fields, error = book_fields(request.get_json())
+    if error:
+        return {"error": error}, 400
+    book = Book(owner_id=user_id, **fields)
     db.session.add(book)
     db.session.commit()
     return book_data(book), 201
@@ -129,6 +152,55 @@ def relist_book(book_id):
     book.type, book.price = d["type"], d.get("price", 0)
     db.session.commit()
     return book_data(book)
+
+@app.put("/api/books/<int:book_id>")
+def edit_book(book_id):
+    book = db.get_or_404(Book, book_id)
+    if book.owner_id != current_user_id():
+        return {"error": "Not allowed"}, 403
+    fields, error = book_fields(request.get_json())
+    if error:
+        return {"error": error}, 400
+    for name, value in fields.items():
+        setattr(book, name, value)
+    db.session.commit()
+    return book_data(book)
+
+@app.delete("/api/books/<int:book_id>")
+def delete_book(book_id):
+    book = db.get_or_404(Book, book_id)
+    if book.owner_id != current_user_id():
+        return {"error": "Not allowed"}, 403
+    BookRequest.query.filter_by(book_id=book_id).delete()
+    Journey.query.filter_by(book_id=book_id).delete()
+    db.session.delete(book)
+    db.session.commit()
+    return {"message": "Deleted"}
+
+# ---------- Profile ----------
+def profile_data(user):
+    books = Book.query.filter_by(owner_id=user.id).order_by(Book.id.desc()).all()
+    return {"name": user.name, "email": user.email, "photo": user.photo,
+            "books": [book_data(b) for b in books]}
+
+@app.get("/api/me")
+def my_profile():
+    user = db.session.get(User, current_user_id() or 0)
+    if not user:
+        return {"error": "Please log in"}, 401
+    return profile_data(user)
+
+@app.put("/api/me/photo")
+def my_photo():
+    user = db.session.get(User, current_user_id() or 0)
+    if not user:
+        return {"error": "Please log in"}, 401
+    photo = request.get_json().get("photo")
+    if not photo or bad_photo(photo):
+        return {"error": "Use an image smaller than 700 KB"}, 400
+    user.photo = photo
+    db.session.commit()
+    return profile_data(user)
 
 # ---------- Requests ----------
 @app.post("/api/books/<int:book_id>/request")

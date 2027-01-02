@@ -6,5 +6,5 @@ form {
   margin: 40px auto;
   padding: 0 16px;
 }
-input, select, button { padding: 10px; font-size: 16px; }
-small { color: crimson; }
+small { color: #a51d2d; }
+.preview { max-width: 160px; border-radius: 6px; }

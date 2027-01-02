@@ -1,7 +1,41 @@
 <main>
-  <h2>My Dashboard</h2>
-  <a routerLink="/add-book">+ Add a book</a>
   <p>{{ message() }}</p>
+  @if (profile(); as me) {
+    <header class="profile">
+      @if (me.photo) {
+        <img class="avatar" [src]="me.photo" alt="Your profile photo">
+      } @else {
+        <span class="avatar">👤</span>
+      }
+      <div>
+        <h1>{{ me.name }}</h1>
+        <p>{{ me.email }}</p>
+        <label>Change photo <input type="file" accept="image/*" (change)="changePhoto($event)"></label>
+      </div>
+    </header>
+
+    <h2>My Books</h2>
+    <a class="button" routerLink="/add-book">Add a book</a>
+    <div class="groups">
+    @for (group of groups; track group.type) {
+      <section>
+      <h3>{{ group.heading }}</h3>
+      <div class="grid">
+        @for (book of booksOf(group.type); track book.id) {
+          <div class="mine">
+            <app-book-card [book]="book" />
+            <p>Status: <strong>{{ book.status === 'available' ? 'Available' : 'Taken' }}</strong></p>
+            <a class="button" [routerLink]="['/edit-book', book.id]">Edit</a>
+            <button class="plain" (click)="remove(book)">Delete</button>
+          </div>
+        } @empty {
+          <p>No books here yet.</p>
+        }
+      </div>
+      </section>
+    }
+    </div>
+  }
 
   <h3>Requests for my books</h3>
   @for (r of requests(); track r.id) {

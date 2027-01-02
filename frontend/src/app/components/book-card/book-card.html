@@ -1,0 +1,16 @@
+@let b = book();
+@if (b.photo) {
+  <img class="cover" [src]="b.photo" [alt]="'Cover of ' + b.title" />
+} @else {
+  <div class="cover">No cover photo</div>
+}
+<h3>{{ b.title }}</h3>
+<p>by {{ b.author || 'Unknown author' }}</p>
+<p>Condition: {{ b.condition || 'Not given' }}</p>
+<p>
+  <span class="tag">{{ labels[b.type] }}</span>
+  @if (b.type === 'sell') {
+    <strong>₹{{ b.price }}</strong>
+  }
+</p>
+<a class="button" [routerLink]="['/books', b.id]">View Details</a>

@@ -14,5 +14,6 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: 'login', component: Login },
   { path: 'add-book', component: AddBook },
+  { path: 'edit-book/:id', component: AddBook },
   { path: 'dashboard', component: Dashboard },
 ];

@@ -41,9 +41,13 @@ Routes marked * need the header `Authorization: Bearer <token>`.
 |---|---|---|---|
 | POST | /api/register | name, email, password, city | Register |
 | POST | /api/login | email, password | Get token |
-| POST | /api/books * | title, author, type, price | Add book |
+| POST | /api/books * | title, author, type, condition, price, photo | Add book |
 | GET | /api/books?q= | | List or search |
 | GET | /api/books/{id} | | Book details |
+| PUT | /api/books/{id} * | title, author, type, condition, price, photo | Edit my book |
+| DELETE | /api/books/{id} * | | Delete my book |
+| GET | /api/me * | | My profile and books |
+| PUT | /api/me/photo * | photo | Set profile photo |
 | POST | /api/books/{id}/relist * | type, price | List a received book again |
 | POST | /api/books/{id}/request * | | Request a book |
 | GET | /api/requests * | | My requests |

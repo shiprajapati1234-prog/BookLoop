@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Api } from '../../api';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -27,7 +27,7 @@ export class Login {
     }
     this.api.login(this.form.getRawValue()).subscribe({
       next: (res) => {
-        localStorage.setItem('token', res.token);
+        this.api.saveToken(res.token);
         this.router.navigate(['/dashboard']);
       },
       error: (err) =>

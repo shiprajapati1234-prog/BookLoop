@@ -1,7 +1,5 @@
 .footer {
-  margin-top: 3rem;
-  padding: 1.5rem;
+  padding: 2rem 1rem 1.5rem;
   text-align: center;
-  background: #4a2c2a;
-  color: #fdf6e3;
+  color: var(--muted);
 }
