@@ -33,3 +33,4 @@ main { max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
 }
 .mine .button { text-align: center; }
 .mine { width: 100%; max-width: 210px; }
+.mine button.plain { border-color: var(--ink); }
