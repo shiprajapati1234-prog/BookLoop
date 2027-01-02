@@ -11,9 +11,34 @@ main { max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
   background: var(--paper);
   font-size: 2.5rem;
 }
-.mine { display: flex; flex-direction: column; gap: 0.4rem; }
-.mine app-book-card { flex: 1; }
-.mine p { margin: 0; }
+.groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+section { border: 1px solid var(--line); border-radius: 12px; padding: 0 1rem; }
+.grid { grid-template-columns: minmax(0, 1fr); }
+.mine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.mine app-book-card {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-content: start;
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+.mine ::ng-deep .cover { grid-row: span 5; font-size: 0.8rem; }
+.mine ::ng-deep h3 { margin: 0; font-size: 1.05rem; }
+.mine ::ng-deep app-book-card .button { display: none; }
+.mine p { margin: 0; margin-right: auto; }
+.mine .button, .mine button { padding: 0.35rem 0.8rem; }
+.mine button.plain { border-color: var(--ink); }
 .card {
   display: flex;
   flex-wrap: wrap;
@@ -25,12 +50,11 @@ main { max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
   padding: 12px;
   margin-bottom: 10px;
 }
-.groups {
-  display: grid;
-  gap: 2rem;
-  align-items: start;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+@media (max-width: 900px) {
+  .groups { grid-template-columns: minmax(0, 1fr); }
 }
-.mine .button { text-align: center; }
-.mine { width: 100%; max-width: 210px; }
-.mine button.plain { border-color: var(--ink); }
+.groups { margin-top: 1rem; }
+.profile > div { min-width: 0; max-width: 100%; }
+.profile label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.profile input { width: 100%; max-width: 340px; }
+main { max-width: none; padding: 0 clamp(1rem, 4vw, 3rem); }
