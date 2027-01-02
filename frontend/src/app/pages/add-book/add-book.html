@@ -26,7 +26,8 @@
   </select>
 
   @if (form.controls.type.value === 'sell') {
-    <input formControlName="price" type="number" min="0" placeholder="Price">
+        <label for="price">Price (₹)</label>
+    <input id="price" formControlName="price" type="number" min="0">
     @if (form.controls.price.invalid) {
       <small>Enter a price of 0 or more</small>
     }
