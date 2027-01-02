@@ -1,8 +1,15 @@
 <nav class="navbar">
-  <span class="logo">📚 BookLoop</span>
+  <a class="logo" routerLink="/">📚 BookLoop</a>
   <div class="links">
-    <a routerLink="/">Home</a>
-    <a routerLink="/search">Search</a>
-    <a routerLink="/login">Login</a>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/search" routerLinkActive="active">Search</a>
+    @if (api.loggedIn()) {
+      <a routerLink="/add-book" routerLinkActive="active">Add book</a>
+      <a routerLink="/dashboard" routerLinkActive="active">👤 My profile</a>
+      <button class="plain" (click)="logout()">Logout</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/register" routerLinkActive="active">Register</a>
+    }
   </div>
 </nav>

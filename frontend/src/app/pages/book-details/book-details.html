@@ -2,9 +2,13 @@
   <p class="message">{{ message() }}</p>
 
   @if (book(); as b) {
+    @if (b.photo) {
+      <img class="cover" [src]="b.photo" [alt]="'Cover of ' + b.title" />
+    }
     <h1>{{ b.title }}</h1>
     <p>by {{ b.author }}</p>
-    <p>Type: {{ b.type }}</p>
+    <p>Listing type: {{ b.type === 'sell' ? 'Sale' : b.type === 'donate' ? 'Donate' : 'Exchange' }}</p>
+    <p>Condition: {{ b.condition || 'Not given' }}</p>
     @if (b.type === 'sell') {
       <p><strong>₹{{ b.price }}</strong></p>
     }

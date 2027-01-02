@@ -1,5 +1,5 @@
 <form [formGroup]="form" (ngSubmit)="submit()">
-  <h2>Add a book</h2>
+  <h2>{{ id ? 'Edit book' : 'Add a book' }}</h2>
 
   <input formControlName="title" placeholder="Book title">
   @if (form.controls.title.touched && form.controls.title.invalid) {
@@ -17,6 +17,14 @@
     <option value="donate">Donate</option>
   </select>
 
+  <label for="condition">Condition</label>
+  <select id="condition" formControlName="condition">
+    <option>New</option>
+    <option>Like new</option>
+    <option>Good</option>
+    <option>Fair</option>
+  </select>
+
   @if (form.controls.type.value === 'sell') {
     <input formControlName="price" type="number" min="0" placeholder="Price">
     @if (form.controls.price.invalid) {
@@ -24,6 +32,12 @@
     }
   }
 
-  <button type="submit">Add book</button>
+  <label for="photo">Cover photo</label>
+  <input id="photo" type="file" accept="image/*" (change)="pick($event)">
+  @if (photo()) {
+    <img class="preview" [src]="photo()" alt="Chosen cover">
+  }
+
+  <button type="submit">{{ id ? 'Save changes' : 'Add book' }}</button>
   <p>{{ message() }}</p>
 </form>

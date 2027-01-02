@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Search } from './pages/search/search';
 import { BookDetails } from './pages/book-details/book-details';
@@ -15,5 +14,6 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: 'login', component: Login },
   { path: 'add-book', component: AddBook },
+  { path: 'edit-book/:id', component: AddBook },
   { path: 'dashboard', component: Dashboard },
 ];

@@ -1,16 +1,35 @@
-main {
-  max-width: 500px;
-  margin: 40px auto;
-  padding: 0 16px;
+main { max-width: 1200px; margin: 2rem auto; padding: 0 16px; }
+.profile { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; overflow-wrap: anywhere; }
+.profile h1, .profile p { margin: 0 0 0.25rem; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--paper);
+  font-size: 2.5rem;
 }
+.mine { display: flex; flex-direction: column; gap: 0.4rem; }
+.mine app-book-card { flex: 1; }
+.mine p { margin: 0; }
 .card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
   border-radius: 8px;
+  background: var(--paper);
   padding: 12px;
   margin-bottom: 10px;
 }
-button { padding: 8px 12px; }
+.groups {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.mine .button { text-align: center; }
+.mine { width: 100%; max-width: 210px; }

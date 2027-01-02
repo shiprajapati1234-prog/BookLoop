@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BookCard } from '../../components/book-card/book-card';
 import { Api } from '../../api';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, BookCard],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

@@ -1,1 +1,48 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --cream: #fdf6d8;
+  --paper: #fffdf4;
+  --ink: #000;
+  --muted: #55524a;
+  --line: #e4dbb8;
+  --green: #bfe5a8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+/* keeps the footer at the bottom, not in the middle of short pages */
+app-root { display: flex; flex-direction: column; min-height: 100vh; }
+app-footer { margin-top: auto; }
+h1, h2, h3 { font-family: Georgia, serif; }
+a { color: inherit; }
+input, select, textarea, button {
+  font: inherit;
+  max-width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+button, .button {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { border-color: var(--ink); }
+button.plain { background: transparent; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  margin: 1rem 0;
+}
