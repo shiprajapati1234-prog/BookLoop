@@ -9,7 +9,9 @@
       <p><strong>₹{{ b.price }}</strong></p>
     }
     <p>Status: {{ b.status }}</p>
-    <button (click)="requestBook()">Request book</button>
+    @if (b.status === 'available') {
+      <button (click)="requestBook()">Request book</button>
+    }
 
     <h2>Book Journey</h2>
     @for (n of notes(); track $index) {
