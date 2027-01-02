@@ -3,3 +3,9 @@
   text-align: center;
   color: var(--muted);
 }
+
+/* a light bookshelf along the bottom */
+.footer {
+  padding-bottom: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='70' fill='%23bfe5a8' stroke='%237a9a63' stroke-width='1.5'%3E%3Cpath d='M8 18h14v46H8zM22 8h18v56H22zM40 24h12v40H40zM74 14h16v50H74zM90 28h12v36H90zM128 10h14v54h-14zM142 22h20v42h-20zM196 16h14v48h-14zM210 30h18v34h-18z'/%3E%3Cpath d='M106 63l-2-44l13-1l3 45zM174 64l14-42l12 4l-14 40z' fill='%23fffdf4'/%3E%3Cpath d='M0 65h240'/%3E%3C/svg%3E") repeat-x bottom;
+}
