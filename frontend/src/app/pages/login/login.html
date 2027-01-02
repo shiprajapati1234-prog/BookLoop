@@ -1,0 +1,16 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Login</h2>
+
+  <input formControlName="email" type="email" placeholder="Email">
+  @if (form.controls.email.touched && form.controls.email.invalid) {
+    <small>Enter a valid email</small>
+  }
+
+  <input formControlName="password" type="password" placeholder="Password">
+  @if (form.controls.password.touched && form.controls.password.invalid) {
+    <small>Password is required</small>
+  }
+
+  <button type="submit">Login</button>
+  <p>{{ message() }}</p>
+</form>

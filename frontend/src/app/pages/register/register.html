@@ -1,0 +1,23 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <h2>Create account</h2>
+
+  <input formControlName="name" placeholder="Name">
+  @if (form.controls.name.touched && form.controls.name.invalid) {
+    <small>Name is required</small>
+  }
+
+  <input formControlName="email" type="email" placeholder="Email">
+  @if (form.controls.email.touched && form.controls.email.invalid) {
+    <small>Enter a valid email</small>
+  }
+
+  <input formControlName="password" type="password" placeholder="Password">
+  @if (form.controls.password.touched && form.controls.password.invalid) {
+    <small>At least 6 characters</small>
+  }
+
+  <input formControlName="city" placeholder="City (optional)">
+
+  <button type="submit">Register</button>
+  <p>{{ message() }}</p>
+</form>

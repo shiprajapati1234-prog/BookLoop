@@ -1,0 +1,35 @@
+<main>
+  <h2>My Dashboard</h2>
+  <a routerLink="/add-book">+ Add a book</a>
+  <p>{{ message() }}</p>
+
+  <h3>Requests for my books</h3>
+  @for (r of requests(); track r.id) {
+    @if (r.incoming) {
+      <div class="card">
+        <strong>{{ r.title }}</strong>
+        <span>Status: {{ r.status }}</span>
+        @if (r.status === 'pending') {
+          <button (click)="answer(r.id, 'accept')">Accept</button>
+          <button (click)="answer(r.id, 'reject')">Reject</button>
+        }
+        @if (r.contact) {
+          <span>Contact: {{ r.contact }}</span>
+        }
+      </div>
+    }
+  }
+
+  <h3>Books I requested</h3>
+  @for (r of requests(); track r.id) {
+    @if (!r.incoming) {
+      <div class="card">
+        <strong>{{ r.title }}</strong>
+        <span>Status: {{ r.status }}</span>
+        @if (r.contact) {
+          <span>Contact: {{ r.contact }}</span>
+        }
+      </div>
+    }
+  }
+</main>
