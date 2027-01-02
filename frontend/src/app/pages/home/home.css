@@ -1,7 +1,35 @@
-.hero { text-align: center; padding: 3rem 1rem; background: #fdf6e3; : #4a2c2a; }
-.button { display: inline-block; padding: 0.7rem 1.5rem; border-radius: 6px;
-  background: #4a2c2a; color: #fdf6e3; text-decoration: none; }
-.books { padding: 1rem 2rem; color: #4a2c2a; }
-.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.card { padding: 1rem; border: 1px solid #e0a84e; border-radius: 8px;
-  background: #fffaf0; color: inherit; text-decoration: none; }color
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #fdf6e3;
+  color: #4a2c2a;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  background: #4a2c2a;
+  color: #fdf6e3;
+  text-decoration: none;
+}
+
+.books {
+  padding: 1rem 2rem;
+  color: #4a2c2a;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid #e0a84e;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: inherit;
+  text-decoration: none;
+}
